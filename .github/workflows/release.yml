@@ -34,10 +34,10 @@ jobs:
           - os: ubuntu-22.04
             target: aarch64-unknown-linux-gnu
             archive: tar.gz
-          - os: macos-14
+          - os: macos-15
             target: x86_64-apple-darwin
             archive: tar.gz
-          - os: macos-14
+          - os: macos-15
             target: aarch64-apple-darwin
             archive: tar.gz
           - os: windows-2022
@@ -57,7 +57,7 @@ jobs:
       - run: (cd web && bun install --frozen-lockfile)
       - run: (cd web && bun run build)
       # aarch64-linux builds cross-compile from the x86_64 runner and need a
-      # matching C linker; macOS targets build on matching-arch runners.
+      # matching C linker; both macOS targets build on the Apple-silicon runner.
       - name: Install cross linker (aarch64-linux)
         if: matrix.target == 'aarch64-unknown-linux-gnu'
         run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
